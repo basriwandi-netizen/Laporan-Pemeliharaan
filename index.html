@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>LaporPemeliharaan — Distribusi Listrik</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#beranda" aria-label="LaporPemeliharaan beranda">
+      <span class="brand-mark" aria-hidden="true">⚡</span>
+      <span><strong>LaporPemeliharaan</strong><small>Distribusi listrik</small></span>
+    </a>
+    <span class="topbar-note">Pencatatan pekerjaan lapangan</span>
+  </header>
+
+  <main class="page" id="beranda">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">OPERASIONAL DISTRIBUSI</p>
+        <h1>Laporan pemeliharaan</h1>
+        <p class="intro-copy">Catat dan pantau pekerjaan pemeliharaan jaringan distribusi listrik.</p>
+      </div>
+      <div class="date-chip"><span class="live-dot"></span> Hari ini <strong id="todayLabel"></strong></div>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan laporan">
+      <article class="stat-card"><span class="stat-icon blue">▤</span><div><span class="stat-label">Total laporan</span><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon amber">◷</span><div><span class="stat-label">Dalam proses</span><strong id="progressCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><span class="stat-label">Selesai</span><strong id="doneCount">0</strong></div></article>
+    </section>
+
+    <section class="panel form-panel" aria-labelledby="formTitle">
+      <div class="panel-heading">
+        <div class="heading-icon">＋</div>
+        <div><h2 id="formTitle">Buat laporan baru</h2><p>Isi informasi pekerjaan pemeliharaan.</p></div>
+      </div>
+      <form id="reportForm">
+        <div class="form-grid">
+          <label class="field"><span>Tanggal pekerjaan <b>*</b></span><input id="workDate" name="workDate" type="date" required></label>
+          <label class="field"><span>Petugas pelapor <b>*</b></span><input name="reporter" type="text" placeholder="Nama petugas" required maxlength="100"></label>
+          <label class="field"><span>Lokasi / alamat <b>*</b></span><input name="location" type="text" placeholder="Contoh: Jl. Merdeka, Desa Sukamaju" required maxlength="160"></label>
+          <label class="field"><span>Gardu / penyulang</span><input name="asset" type="text" placeholder="Nama gardu atau penyulang" maxlength="100"></label>
+          <fieldset class="field work-type-field">
+            <legend>Jenis pekerjaan <b>*</b></legend>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="typeSearch" type="search" placeholder="Cari jenis pekerjaan…" autocomplete="off" aria-label="Cari jenis pekerjaan"></label>
+            <div class="type-list" id="typeList" role="radiogroup" aria-label="Jenis pekerjaan"></div>
+            <p class="type-count" id="typeCount"></p>
+          </fieldset>
+          <label class="field"><span>Status pekerjaan</span><select name="status"><option>Dalam proses</option><option>Selesai</option><option>Menunggu material</option></select></label>
+          <label class="field full-width"><span>Uraian pekerjaan</span><textarea name="description" rows="3" placeholder="Jelaskan kondisi, tindakan, dan hasil pekerjaan…" maxlength="1000"></textarea></label>
+        </div>
+        <div class="form-footer"><p><b>*</b> Wajib diisi</p><button class="primary-button" type="submit"><span>＋</span> Simpan laporan</button></div>
+      </form>
+    </section>
+
+    <section class="panel reports-panel" aria-labelledby="reportsTitle">
+      <div class="reports-heading">
+        <div class="panel-heading compact"><div class="heading-icon list-icon">▤</div><div><h2 id="reportsTitle">Laporan pekerjaan</h2><p>Daftar laporan yang tersimpan di perangkat ini.</p></div></div>
+        <label class="report-search"><span aria-hidden="true">⌕</span><input id="reportSearch" type="search" placeholder="Cari laporan…" aria-label="Cari laporan"></label>
+      </div>
+      <div id="reportList" class="report-list"></div>
+      <div id="emptyState" class="empty-state"><span class="empty-icon">▤</span><strong>Belum ada laporan</strong><span>Laporan yang Anda simpan akan muncul di sini.</span></div>
+    </section>
+    <footer>Data disimpan secara lokal pada browser perangkat ini.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
