@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -77,7 +78,7 @@
     <section class="panel reports-panel" aria-labelledby="reportsTitle">
       <div class="reports-heading">
         <div class="panel-heading compact"><h2 id="reportsTitle">Laporan pekerjaan</h2><p>Daftar laporan yang tersimpan di perangkat ini.</p></div>
-        <label class="report-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="reportSearch" type="search" placeholder="Cari laporan…" aria-label="Cari laporan"></label>
+        <div class="report-actions"><button id="exportExcel" class="primary-button" type="button">Ekspor Excel (.xlsx)</button><label class="report-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="reportSearch" type="search" placeholder="Cari laporan…" aria-label="Cari laporan"></label></div>
       </div>
       <div id="reportList" class="report-list"></div>
       <div id="emptyState" class="empty-state"><svg class="icon empty-icon" aria-hidden="true"><use href="#i-clipboard"/></svg><strong>Belum ada laporan</strong><span>Isi formulir, lalu pilih Simpan laporan. Laporan Anda akan muncul di sini.</span></div>
@@ -85,5 +86,44 @@
     <footer>Data disimpan secara lokal pada browser perangkat ini.</footer>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    document.querySelector("#exportExcel").addEventListener("click", () => {
+      if (!window.XLSX) {
+        showToast("Fitur Excel tidak dapat dimuat. Periksa koneksi internet lalu coba lagi.");
+        return;
+      }
+      let reports = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem("lapor-pemeliharaan-reports-v1") || "[]");
+        reports = Array.isArray(saved) ? saved : [];
+      } catch {
+        showToast("Data laporan tidak dapat dibaca.");
+        return;
+      }
+      if (!reports.length) {
+        showToast("Belum ada laporan untuk diekspor.");
+        return;
+      }
+      const rows = reports.map((report) => ({
+        "Tanggal pekerjaan": report.workDate || "",
+        "Petugas pelapor": report.reporter || "",
+        "Lokasi / alamat": report.location || "",
+        "Gardu / penyulang": report.asset || "",
+        "Jenis pekerjaan": report.type || "",
+        "Volume": report.volume || "",
+        "Satuan volume": report.volumeUnit || "unit",
+        "Jumlah material": report.materialCount || "",
+        "Status pekerjaan": report.status || "",
+        "Uraian pekerjaan / material": report.description || ""
+      }));
+      const worksheet = XLSX.utils.json_to_sheet(rows);
+      worksheet["!cols"] = [{ wch: 18 }, { wch: 24 }, { wch: 32 }, { wch: 24 }, { wch: 48 }, { wch: 12 }, { wch: 16 }, { wch: 16 }, { wch: 22 }, { wch: 50 }];
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Laporan Pemeliharaan");
+      const date = new Date().toLocaleDateString("en-CA");
+      XLSX.writeFile(workbook, `laporan-pemeliharaan-${date}.xlsx`);
+      showToast("File Excel berhasil diunduh.");
+    });
+  </script>
 </body>
 </html>
