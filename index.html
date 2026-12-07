@@ -8,27 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2026120801">
-  <link rel="stylesheet" href="multi-select.css?v=2026120801">
+  <link rel="stylesheet" href="styles.css?v=2026120802">
+  <link rel="stylesheet" href="multi-select.css?v=2026120802">
   <style>
-    /* Keep the volume and material groups side by side on desktop/tablet. */
     @media (min-width: 700px) {
-      #reportForm .form-grid > fieldset.quantity-field {
-        grid-column: auto !important;
-        min-width: 0;
-      }
-      #reportForm .form-grid > fieldset.quantity-field .quantity-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      #reportForm .form-grid > fieldset.quantity-field { grid-column: auto !important; min-width: 0; }
+      #reportForm .form-grid > fieldset.quantity-field .quantity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 699px) {
-      #reportForm .form-grid > fieldset.quantity-field {
-        grid-column: 1 / -1;
-      }
+      #reportForm .form-grid > fieldset.quantity-field { grid-column: 1 / -1; }
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="app.js?v=2026120801" defer></script>
+  <script src="app.js?v=2026120802" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -65,25 +57,25 @@
           <fieldset class="field work-type-field"><legend>Jenis pekerjaan <b>*</b></legend><label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="typeSearch" type="search" placeholder="Cari jenis pekerjaan…" autocomplete="off" aria-label="Cari jenis pekerjaan"></label><div class="type-list" id="typeList" role="group" aria-label="Pilih satu atau beberapa jenis pekerjaan"></div><p class="type-count" id="typeCount"></p></fieldset>
           <fieldset class="field quantity-field full-width">
             <legend>Volume pekerjaan</legend><div class="quantity-grid">
-              <label class="quantity-entry"><span>Kolom 1</span><div class="quantity-control"><input name="volume1" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit1" aria-label="Satuan volume 1"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
-              <label class="quantity-entry"><span>Kolom 2</span><div class="quantity-control"><input name="volume2" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit2" aria-label="Satuan volume 2"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
-              <label class="quantity-entry"><span>Kolom 3</span><div class="quantity-control"><input name="volume3" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit3" aria-label="Satuan volume 3"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
-              <label class="quantity-entry"><span>Kolom 4</span><div class="quantity-control"><input name="volume4" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit4" aria-label="Satuan volume 4"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
-              <label class="quantity-entry"><span>Kolom 5</span><div class="quantity-control"><input name="volume5" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit5" aria-label="Satuan volume 5"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
-              <label class="quantity-entry"><span>Kolom 6</span><div class="quantity-control"><input name="volume6" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit6" aria-label="Satuan volume 6"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
-              <label class="quantity-entry"><span>Kolom 7</span><div class="quantity-control"><input name="volume7" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit7" aria-label="Satuan volume 7"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
-              <label class="quantity-entry"><span>Kolom 8</span><div class="quantity-control"><input name="volume8" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit8" aria-label="Satuan volume 8"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Pekerjaan 1</span><div class="quantity-control"><input name="volume1" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit1" aria-label="Satuan volume 1"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Pekerjaan 2</span><div class="quantity-control"><input name="volume2" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit2" aria-label="Satuan volume 2"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Pekerjaan 3</span><div class="quantity-control"><input name="volume3" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit3" aria-label="Satuan volume 3"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Pekerjaan 4</span><div class="quantity-control"><input name="volume4" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit4" aria-label="Satuan volume 4"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Pekerjaan 5</span><div class="quantity-control"><input name="volume5" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit5" aria-label="Satuan volume 5"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Pekerjaan 6</span><div class="quantity-control"><input name="volume6" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit6" aria-label="Satuan volume 6"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Pekerjaan 7</span><div class="quantity-control"><input name="volume7" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit7" aria-label="Satuan volume 7"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Pekerjaan 8</span><div class="quantity-control"><input name="volume8" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit8" aria-label="Satuan volume 8"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
             </div>
           </fieldset>
           <fieldset class="field quantity-field full-width"><legend>Jumlah material</legend><div class="quantity-grid material-grid">
-            <label class="quantity-entry"><span>Kolom 1</span><div class="quantity-control"><input name="material1" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
-            <label class="quantity-entry"><span>Kolom 2</span><div class="quantity-control"><input name="material2" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
-            <label class="quantity-entry"><span>Kolom 3</span><div class="quantity-control"><input name="material3" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
-            <label class="quantity-entry"><span>Kolom 4</span><div class="quantity-control"><input name="material4" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
-            <label class="quantity-entry"><span>Kolom 5</span><div class="quantity-control"><input name="material5" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
-            <label class="quantity-entry"><span>Kolom 6</span><div class="quantity-control"><input name="material6" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
-            <label class="quantity-entry"><span>Kolom 7</span><div class="quantity-control"><input name="material7" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
-            <label class="quantity-entry"><span>Kolom 8</span><div class="quantity-control"><input name="material8" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            <label class="quantity-entry"><span>Material 1</span><div class="quantity-control"><input name="material1" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            <label class="quantity-entry"><span>Material 2</span><div class="quantity-control"><input name="material2" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            <label class="quantity-entry"><span>Material 3</span><div class="quantity-control"><input name="material3" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            <label class="quantity-entry"><span>Material 4</span><div class="quantity-control"><input name="material4" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            <label class="quantity-entry"><span>Material 5</span><div class="quantity-control"><input name="material5" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            <label class="quantity-entry"><span>Material 6</span><div class="quantity-control"><input name="material6" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            <label class="quantity-entry"><span>Material 7</span><div class="quantity-control"><input name="material7" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            <label class="quantity-entry"><span>Material 8</span><div class="quantity-control"><input name="material8" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
           </div></fieldset>
           <label class="field full-width"><span>Uraian pekerjaan / material</span><textarea name="description" rows="3" placeholder="Jelaskan kondisi, tindakan, hasil pekerjaan, atau rincian material…" maxlength="1000"></textarea></label>
         </div>
