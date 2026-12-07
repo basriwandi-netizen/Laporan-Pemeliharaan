@@ -3,40 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b46">
+  <meta name="theme-color" content="#0e2238">
+  <meta name="description" content="Pencatatan dan pemantauan pekerjaan pemeliharaan jaringan distribusi listrik.">
   <title>LaporPemeliharaan — Distribusi Listrik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#beranda" aria-label="LaporPemeliharaan beranda">
-      <span class="brand-mark" aria-hidden="true">⚡</span>
-      <span><strong>LaporPemeliharaan</strong><small>Distribusi listrik</small></span>
-    </a>
-    <span class="topbar-note">Pencatatan pekerjaan lapangan</span>
-  </header>
+  <svg aria-hidden="true" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-3 9h7L8 22l3-9H4l9-11Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
 
-  <main class="page" id="beranda">
-    <section class="intro">
-      <div>
-        <p class="eyebrow">OPERASIONAL DISTRIBUSI</p>
-        <h1>Laporan pemeliharaan</h1>
-        <p class="intro-copy">Catat dan pantau pekerjaan pemeliharaan jaringan distribusi listrik.</p>
+  <section class="hero" id="beranda">
+    <svg class="powerline" viewBox="0 0 900 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="pole-set"><path d="M650 70h18l34 320h-19zM818 105h15l23 285h-18z"/><path d="M608 106h104v11H608zM782 137h86v10h-86z"/></g>
+      <g class="arm-set"><path d="M604 103h112v9H604zM778 134h94v9h-94z"/><path d="M622 91h16v12h-16zM668 91h16v12h-16zM811 123h14v11h-14zM848 123h14v11h-14z"/></g>
+      <g class="brace-set"><path d="m623 111 42 57m42-57-42 57m136-29 34 48m35-48-35 48"/></g>
+      <g class="insulator-set"><rect x="625" y="78" width="10" height="14"/><rect x="671" y="78" width="10" height="14"/><rect x="813" y="112" width="9" height="12"/><rect x="850" y="112" width="9" height="12"/></g>
+      <g class="wire" style="--i:0"><path d="M0 72 Q300 98 630 83"/></g>
+      <g class="wire" style="--i:1"><path d="M0 107 Q300 126 676 91"/></g>
+      <g class="wire" style="--i:2"><path d="M0 143 Q360 153 817 120"/></g>
+    </svg>
+    <div class="hero-inner">
+      <header class="topbar">
+        <a class="brand" href="#beranda" aria-label="LaporPemeliharaan beranda">
+          <span class="brand-mark"><svg class="icon"><use href="#i-bolt"/></svg></span>
+          <span><strong>LaporPemeliharaan</strong><small>Distribusi listrik</small></span>
+        </a>
+        <span class="topbar-note">Pencatatan pekerjaan lapangan</span>
+      </header>
+      <div class="hero-main">
+        <div>
+          <h1>Laporan<br>pemeliharaan</h1>
+          <p class="intro-copy">Catat dan pantau pekerjaan pemeliharaan jaringan distribusi listrik.</p>
+        </div>
+        <div class="date-chip"><span class="live-dot"></span> Hari ini <strong id="todayLabel"></strong></div>
       </div>
-      <div class="date-chip"><span class="live-dot"></span> Hari ini <strong id="todayLabel"></strong></div>
-    </section>
+      <section class="stats" aria-label="Ringkasan laporan">
+        <article class="stat-card"><div><span class="stat-label">Total laporan</span><strong id="totalCount">0</strong></div></article>
+        <article class="stat-card stat-progress"><div><span class="stat-label">Dalam proses</span><strong id="progressCount">0</strong></div></article>
+        <article class="stat-card stat-done"><div><span class="stat-label">Selesai</span><strong id="doneCount">0</strong></div></article>
+      </section>
+    </div>
+  </section>
 
-    <section class="stats" aria-label="Ringkasan laporan">
-      <article class="stat-card"><span class="stat-icon blue">▤</span><div><span class="stat-label">Total laporan</span><strong id="totalCount">0</strong></div></article>
-      <article class="stat-card"><span class="stat-icon amber">◷</span><div><span class="stat-label">Dalam proses</span><strong id="progressCount">0</strong></div></article>
-      <article class="stat-card"><span class="stat-icon green">✓</span><div><span class="stat-label">Selesai</span><strong id="doneCount">0</strong></div></article>
-    </section>
-
+  <main class="page">
     <section class="panel form-panel" aria-labelledby="formTitle">
       <div class="panel-heading">
-        <div class="heading-icon">＋</div>
-        <div><h2 id="formTitle">Buat laporan baru</h2><p>Isi informasi pekerjaan pemeliharaan.</p></div>
+        <h2 id="formTitle">Buat laporan baru</h2>
+        <p>Isi informasi pekerjaan pemeliharaan.</p>
       </div>
       <form id="reportForm">
         <div class="form-grid">
@@ -46,26 +72,26 @@
           <label class="field"><span>Gardu / penyulang</span><input name="asset" type="text" placeholder="Nama gardu atau penyulang" maxlength="100"></label>
           <fieldset class="field work-type-field">
             <legend>Jenis pekerjaan <b>*</b></legend>
-            <label class="search-box"><span aria-hidden="true">⌕</span><input id="typeSearch" type="search" placeholder="Cari jenis pekerjaan…" autocomplete="off" aria-label="Cari jenis pekerjaan"></label>
+            <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="typeSearch" type="search" placeholder="Cari jenis pekerjaan…" autocomplete="off" aria-label="Cari jenis pekerjaan"></label>
             <div class="type-list" id="typeList" role="radiogroup" aria-label="Jenis pekerjaan"></div>
             <p class="type-count" id="typeCount"></p>
           </fieldset>
-          <label class="field"><span>Volume pekerjaan</span><div class="quantity-control"><input name="volume" type="number" min="0" step="any" placeholder="Contoh: 2,5" inputmode="decimal"><select name="volumeUnit" aria-label="Satuan volume pekerjaan"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option></select></div></label>
-          <label class="field"><span>Jumlah material</span><div class="quantity-control"><input name="materialCount" type="number" min="0" step="1" placeholder="Contoh: 3" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+          <label class="field"><span>Volume pekerjaan</span><div class="quantity-control"><input name="volume" type="number" min="0" step="any" placeholder="Contoh: 2,5" inputmode="decimal"><select name="volumeUnit" aria-label="Satuan volume"><option value="unit">Unit</option><option value="meter">Meter</option><option value="titik">Titik</option><option value="batang">Batang</option><option value="set">Set</option></select></div></label>
+          <label class="field"><span>Jumlah material</span><div class="quantity-control"><input name="materialCount" type="number" min="0" step="1" placeholder="Contoh: 3" inputmode="numeric"><span class="quantity-suffix">Item</span></div></label>
           <label class="field"><span>Status pekerjaan</span><select name="status"><option>Dalam proses</option><option>Selesai</option><option>Menunggu material</option></select></label>
           <label class="field full-width"><span>Uraian pekerjaan / material</span><textarea name="description" rows="3" placeholder="Jelaskan kondisi, tindakan, hasil pekerjaan, atau rincian material…" maxlength="1000"></textarea></label>
         </div>
-        <div class="form-footer"><p><b>*</b> Wajib diisi</p><button class="primary-button" type="submit"><span>＋</span> Simpan laporan</button></div>
+        <div class="form-footer"><p><b>*</b> Wajib diisi</p><button class="primary-button" type="submit"><svg class="icon"><use href="#i-plus"/></svg> Simpan laporan</button></div>
       </form>
     </section>
 
     <section class="panel reports-panel" aria-labelledby="reportsTitle">
       <div class="reports-heading">
-        <div class="panel-heading compact"><div class="heading-icon list-icon">▤</div><div><h2 id="reportsTitle">Laporan pekerjaan</h2><p>Daftar laporan yang tersimpan di perangkat ini.</p></div></div>
-        <label class="report-search"><span aria-hidden="true">⌕</span><input id="reportSearch" type="search" placeholder="Cari laporan…" aria-label="Cari laporan"></label>
+        <div class="panel-heading compact"><h2 id="reportsTitle">Laporan pekerjaan</h2><p>Daftar laporan yang tersimpan di perangkat ini.</p></div>
+        <label class="report-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="reportSearch" type="search" placeholder="Cari laporan…" aria-label="Cari laporan"></label>
       </div>
       <div id="reportList" class="report-list"></div>
-      <div id="emptyState" class="empty-state"><span class="empty-icon">▤</span><strong>Belum ada laporan</strong><span>Laporan yang Anda simpan akan muncul di sini.</span></div>
+      <div id="emptyState" class="empty-state"><svg class="empty-icon icon" aria-hidden="true"><use href="#i-file"/></svg><strong>Belum ada laporan</strong><span>Laporan yang Anda simpan akan muncul di sini.</span></div>
     </section>
     <footer>Data disimpan secara lokal pada browser perangkat ini.</footer>
   </main>

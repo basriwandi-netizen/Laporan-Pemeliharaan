@@ -41,12 +41,6 @@ const emptyState = document.querySelector("#emptyState");
 const reportSearch = document.querySelector("#reportSearch");
 let toastTimer;
 
-// Keep the report table styles in the existing stylesheet, without changing the page markup.
-const reportTableStyles = document.createElement("link");
-reportTableStyles.rel = "stylesheet";
-reportTableStyles.href = "reports-table.css";
-document.head.append(reportTableStyles);
-
 function loadReports() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -72,10 +66,13 @@ function renderTypes(query = "") {
   document.querySelector("#typeCount").textContent = `${matching.length} dari ${WORK_TYPES.length} jenis pekerjaan`;
 }
 
-function formatDate(value) {
-  if (!value) return "Tanggal tidak tersedia";
+function formatDateParts(value) {
+  if (!value) return { day: "—", rest: "Tanpa tanggal" };
   const date = new Date(`${value}T00:00:00`);
-  return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" }).format(date);
+  return {
+    day: new Intl.DateTimeFormat("id-ID", { day: "2-digit" }).format(date),
+    rest: new Intl.DateTimeFormat("id-ID", { month: "short", year: "numeric" }).format(date)
+  };
 }
 
 function renderReports(query = "") {
@@ -83,42 +80,29 @@ function renderReports(query = "") {
   const filtered = reports.filter((report) => [report.type, report.location, report.asset, report.reporter, report.status, report.description]
     .some((value) => String(value || "").toLowerCase().includes(term)));
 
-  reportList.innerHTML = filtered.length ? `
-    <div class="report-table-wrap">
-      <table class="report-table">
-        <thead>
-          <tr>
-            <th scope="col">Tanggal</th>
-            <th scope="col">Jenis pekerjaan</th>
-            <th scope="col">Lokasi / gardu</th>
-            <th scope="col">Volume</th>
-            <th scope="col">Jumlah material</th>
-            <th scope="col">Status</th>
-            <th scope="col">Pelapor</th>
-            <th scope="col"><span class="visually-hidden">Aksi</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          ${filtered.map((report) => `
-            <tr>
-              <td class="report-date-cell">${escapeHTML(formatDate(report.workDate))}</td>
-              <td class="report-type-cell">
-                <strong>${escapeHTML(report.type)}</strong>
-                ${report.description ? `<span class="report-table-description">${escapeHTML(report.description)}</span>` : ""}
-              </td>
-              <td class="report-location-cell">
-                <span>${escapeHTML(report.location)}</span>
-                ${report.asset ? `<small>${escapeHTML(report.asset)}</small>` : ""}
-              </td>
-              <td>${report.volume ? `${escapeHTML(report.volume)} ${escapeHTML(report.volumeUnit || "unit")}` : "—"}</td>
-              <td>${report.materialCount ? escapeHTML(report.materialCount) : "—"}</td>
-              <td><span class="status-badge ${report.status === "Selesai" ? "status-done" : report.status === "Dalam proses" ? "status-progress" : "status-waiting"}">${escapeHTML(report.status)}</span></td>
-              <td>${escapeHTML(report.reporter)}</td>
-              <td class="report-action-cell"><button class="delete-button" type="button" data-delete="${escapeHTML(report.id)}" aria-label="Hapus laporan ${escapeHTML(report.type)}" title="Hapus laporan">×</button></td>
-            </tr>`).join("")}
-        </tbody>
-      </table>
-    </div>` : "";
+  reportList.innerHTML = filtered.map((report) => {
+    const state = report.status === "Selesai" ? "done" : report.status === "Dalam proses" ? "progress" : "waiting";
+    const date = formatDateParts(report.workDate);
+    const volume = report.volume ? `${escapeHTML(report.volume)} ${escapeHTML(report.volumeUnit || "unit")}` : "";
+    const material = report.materialCount !== "" && report.materialCount != null ? `${escapeHTML(report.materialCount)} item` : "";
+    const quantities = volume || material
+      ? `<p class="report-quantities">${volume ? `<span class="qty">Volume <strong>${volume}</strong></span>` : ""}${material ? `<span class="qty">Material <strong>${material}</strong></span>` : ""}</p>`
+      : "";
+
+    return `
+      <article class="report-card is-${state}">
+        <time class="report-date" datetime="${escapeHTML(report.workDate || "")}"><strong>${escapeHTML(date.day)}</strong><span>${escapeHTML(date.rest)}</span></time>
+        <div class="report-main">
+          <span class="status-badge status-${state}">${escapeHTML(report.status)}</span>
+          <h3>${escapeHTML(report.type)}</h3>
+          <p class="report-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>${escapeHTML(report.location)}${report.asset ? ` <span class="asset-separator">·</span> ${escapeHTML(report.asset)}` : ""}</span></p>
+          ${quantities}
+          ${report.description ? `<p class="report-description">${escapeHTML(report.description)}</p>` : ""}
+          <p class="report-reporter">Dilaporkan oleh <strong>${escapeHTML(report.reporter)}</strong></p>
+        </div>
+        <button class="delete-button" type="button" data-delete="${escapeHTML(report.id)}" aria-label="Hapus laporan ${escapeHTML(report.type)}" title="Hapus laporan"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+      </article>`;
+  }).join("");
 
   emptyState.hidden = reports.length > 0;
   reportList.hidden = filtered.length === 0;
@@ -193,9 +177,14 @@ reportList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-delete]");
   if (!button) return;
   reports = reports.filter((report) => report.id !== button.dataset.delete);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+  } catch {
+    showToast("Laporan tidak dapat dihapus. Periksa penyimpanan browser.");
+    return;
+  }
   renderReports(reportSearch.value);
-  showToast("Laporan telah dihapus.");
+  showToast("Laporan dihapus.");
 });
 
 document.querySelector("#todayLabel").textContent = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" }).format(new Date());
