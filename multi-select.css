@@ -1,18 +1,33 @@
 /* Multi-select work type controls */
-.type-option input {
-  position: static;
-  opacity: 1;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  flex: none;
+.work-type-field .type-option input[type="checkbox"] {
+  position: static !important;
+  display: inline-block !important;
+  appearance: checkbox !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: 18px !important;
+  min-width: 18px;
+  height: 18px !important;
+  margin: 0 2px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
   accent-color: var(--ink);
   cursor: pointer;
+  flex: none;
+}
+
+.work-type-field .type-option input[type="checkbox"]:checked {
+  accent-color: var(--ink);
+}
+
+.work-type-field .type-option input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--blue) !important;
+  outline-offset: 3px;
 }
 
 .radio-dot { display: none; }
-.type-option input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.type-option.selected, .type-option:has(input:checked) {
+.type-option.selected, .type-option:has(input[type="checkbox"]:checked) {
   background: var(--amber-tint);
   color: var(--ink);
   box-shadow: inset 4px 0 0 var(--amber);
