@@ -74,7 +74,7 @@ function formatDate(value) {
 
 function renderReports(query = "") {
   const term = query.trim().toLowerCase();
-  const filtered = reports.filter((report) => [report.type, report.location, report.asset, report.reporter, report.status]
+  const filtered = reports.filter((report) => [report.type, report.location, report.asset, report.reporter, report.status, report.description]
     .some((value) => String(value || "").toLowerCase().includes(term)));
   reportList.innerHTML = filtered.map((report) => `
     <article class="report-card">
@@ -82,6 +82,7 @@ function renderReports(query = "") {
         <div class="report-topline"><span class="status-badge ${report.status === "Selesai" ? "status-done" : report.status === "Dalam proses" ? "status-progress" : "status-waiting"}">${escapeHTML(report.status)}</span><time>${escapeHTML(formatDate(report.workDate))}</time></div>
         <h3>${escapeHTML(report.type)}</h3>
         <p class="report-location"><span>⌖</span> ${escapeHTML(report.location)}${report.asset ? ` <span class="asset-separator">·</span> ${escapeHTML(report.asset)}` : ""}</p>
+        <p class="report-quantities">Volume: <strong>${report.volume ? `${escapeHTML(report.volume)} ${escapeHTML(report.volumeUnit || "unit")}` : "—"}</strong><span>·</span> Jumlah material: <strong>${report.materialCount !== "" && report.materialCount != null ? `${escapeHTML(report.materialCount)} item` : "—"}</strong></p>
         ${report.description ? `<p class="report-description">${escapeHTML(report.description)}</p>` : ""}
         <p class="report-reporter">Dilaporkan oleh <strong>${escapeHTML(report.reporter)}</strong></p>
       </div>
@@ -133,6 +134,9 @@ form.addEventListener("submit", (event) => {
     location: data.get("location").trim(),
     asset: data.get("asset").trim(),
     type: data.get("workType"),
+    volume: data.get("volume"),
+    volumeUnit: data.get("volumeUnit"),
+    materialCount: data.get("materialCount"),
     status: data.get("status"),
     description: data.get("description").trim()
   };
