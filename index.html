@@ -23,31 +23,11 @@
 
   <header class="hero" id="beranda">
     <svg class="powerline" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-      <g class="brace-set">
-        <path d="M324 196 266 138M336 196 394 138"/>
-        <path d="M1004 196 946 138M1016 196 1074 138"/>
-      </g>
-      <g class="pole-set">
-        <path d="M324 118h12v302h-12z"/>
-        <path d="M1004 118h12v302h-12z"/>
-      </g>
-      <g class="arm-set">
-        <path d="M254 130h152v8H254z"/>
-        <path d="M934 130h152v8H934z"/>
-      </g>
-      <g class="insulator-set">
-        <rect x="277" y="116" width="6" height="14" rx="2"/>
-        <rect x="327" y="116" width="6" height="14" rx="2"/>
-        <rect x="377" y="116" width="6" height="14" rx="2"/>
-        <rect x="957" y="116" width="6" height="14" rx="2"/>
-        <rect x="1007" y="116" width="6" height="14" rx="2"/>
-        <rect x="1057" y="116" width="6" height="14" rx="2"/>
-      </g>
-      <g class="wire-set">
-        <path class="wire" style="--i:0" pathLength="1" d="M280 114Q620 264 960 114"/>
-        <path class="wire" style="--i:1" pathLength="1" d="M330 114Q670 264 1010 114"/>
-        <path class="wire" style="--i:2" pathLength="1" d="M380 114Q720 264 1060 114"/>
-      </g>
+      <g class="brace-set"><path d="M324 196 266 138M336 196 394 138"/><path d="M1004 196 946 138M1016 196 1074 138"/></g>
+      <g class="pole-set"><path d="M324 118h12v302h-12z"/><path d="M1004 118h12v302h-12z"/></g>
+      <g class="arm-set"><path d="M254 130h152v8H254z"/><path d="M934 130h152v8H934z"/></g>
+      <g class="insulator-set"><rect x="277" y="116" width="6" height="14" rx="2"/><rect x="327" y="116" width="6" height="14" rx="2"/><rect x="377" y="116" width="6" height="14" rx="2"/><rect x="957" y="116" width="6" height="14" rx="2"/><rect x="1007" y="116" width="6" height="14" rx="2"/><rect x="1057" y="116" width="6" height="14" rx="2"/></g>
+      <g class="wire-set"><path class="wire" style="--i:0" pathLength="1" d="M280 114Q620 264 960 114"/><path class="wire" style="--i:1" pathLength="1" d="M330 114Q670 264 1010 114"/><path class="wire" style="--i:2" pathLength="1" d="M380 114Q720 264 1060 114"/></g>
     </svg>
 
     <div class="hero-inner">
@@ -58,15 +38,10 @@
         </a>
         <span class="topbar-note">Pencatatan pekerjaan lapangan</span>
       </div>
-
       <section class="hero-main">
-        <div>
-          <h1>Laporan pemeliharaan</h1>
-          <p class="intro-copy">Catat dan pantau pekerjaan pemeliharaan jaringan distribusi listrik.</p>
-        </div>
+        <div><h1>Laporan pemeliharaan</h1><p class="intro-copy">Catat dan pantau pekerjaan pemeliharaan jaringan distribusi listrik.</p></div>
         <div class="date-chip"><span class="live-dot"></span> Hari ini <strong id="todayLabel"></strong></div>
       </section>
-
       <section class="stats" aria-label="Ringkasan laporan">
         <article class="stat-card stat-total"><span class="stat-label">Total laporan</span><strong id="totalCount">0</strong></article>
         <article class="stat-card stat-progress"><span class="stat-label">Dalam proses</span><strong id="progressCount">0</strong></article>
@@ -77,10 +52,7 @@
 
   <main class="page">
     <section class="panel form-panel" aria-labelledby="formTitle">
-      <div class="panel-heading">
-        <h2 id="formTitle">Buat laporan baru</h2>
-        <p>Isi informasi pekerjaan pemeliharaan.</p>
-      </div>
+      <div class="panel-heading"><h2 id="formTitle">Buat laporan baru</h2><p>Isi informasi pekerjaan pemeliharaan.</p></div>
       <form id="reportForm">
         <div class="form-grid">
           <label class="field"><span>Tanggal pekerjaan <b>*</b></span><input id="workDate" name="workDate" type="date" required></label>
@@ -93,7 +65,7 @@
             <div class="type-list" id="typeList" role="radiogroup" aria-label="Jenis pekerjaan"></div>
             <p class="type-count" id="typeCount"></p>
           </fieldset>
-          <label class="field"><span>Volume pekerjaan</span><div class="quantity-control"><input name="volume" type="number" min="0" step="any" placeholder="Contoh: 2,5" inputmode="decimal"><select name="volumeUnit" aria-label="Satuan volume pekerjaan"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option></select></div></label>
+          <label class="field"><span>Volume pekerjaan</span><div class="quantity-control"><input name="volume" type="number" min="0" step="any" placeholder="Contoh: 2,5" inputmode="decimal"><select name="volumeUnit" aria-label="Satuan volume pekerjaan"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="kms">kms</option><option value="buah">buah</option></select></div></label>
           <label class="field"><span>Jumlah material</span><div class="quantity-control"><input name="materialCount" type="number" min="0" step="1" placeholder="Contoh: 3" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
           <label class="field full-width"><span>Status pekerjaan</span><select name="status"><option>Dalam proses</option><option>Selesai</option><option>Menunggu material</option></select></label>
           <label class="field full-width"><span>Uraian pekerjaan / material</span><textarea name="description" rows="3" placeholder="Jelaskan kondisi, tindakan, hasil pekerjaan, atau rincian material…" maxlength="1000"></textarea></label>
@@ -110,7 +82,6 @@
       <div id="reportList" class="report-list"></div>
       <div id="emptyState" class="empty-state"><svg class="icon empty-icon" aria-hidden="true"><use href="#i-clipboard"/></svg><strong>Belum ada laporan</strong><span>Isi formulir, lalu pilih Simpan laporan. Laporan Anda akan muncul di sini.</span></div>
     </section>
-
     <footer>Data disimpan secara lokal pada browser perangkat ini.</footer>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
