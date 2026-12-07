@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261207">
+  <link rel="stylesheet" href="multi-select.css?v=20261207">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261207" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -23,14 +24,6 @@
   </svg>
 
   <header class="hero" id="beranda">
-    <svg class="powerline" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-      <g class="brace-set"><path d="M324 196 266 138M336 196 394 138"/><path d="M1004 196 946 138M1016 196 1074 138"/></g>
-      <g class="pole-set"><path d="M324 118h12v302h-12z"/><path d="M1004 118h12v302h-12z"/></g>
-      <g class="arm-set"><path d="M254 130h152v8H254z"/><path d="M934 130h152v8H934z"/></g>
-      <g class="insulator-set"><rect x="277" y="116" width="6" height="14" rx="2"/><rect x="327" y="116" width="6" height="14" rx="2"/><rect x="377" y="116" width="6" height="14" rx="2"/><rect x="957" y="116" width="6" height="14" rx="2"/><rect x="1007" y="116" width="6" height="14" rx="2"/><rect x="1057" y="116" width="6" height="14" rx="2"/></g>
-      <g class="wire-set"><path class="wire" style="--i:0" pathLength="1" d="M280 114Q620 264 960 114"/><path class="wire" style="--i:1" pathLength="1" d="M330 114Q670 264 1010 114"/><path class="wire" style="--i:2" pathLength="1" d="M380 114Q720 264 1060 114"/></g>
-    </svg>
-
     <div class="hero-inner">
       <div class="topbar">
         <a class="brand" href="#beranda" aria-label="LaporPemeliharaan beranda">
@@ -60,13 +53,15 @@
           <label class="field"><span>Petugas pelapor <b>*</b></span><input name="reporter" type="text" placeholder="Nama petugas" required maxlength="100"></label>
           <label class="field full-width"><span>Lokasi / alamat <b>*</b></span><input name="location" type="text" placeholder="Contoh: Jl. Merdeka, Desa Sukamaju" required maxlength="160"></label>
           <label class="field full-width"><span>Gardu / penyulang</span><input name="asset" type="text" placeholder="Nama gardu atau penyulang" maxlength="100"></label>
+
           <fieldset class="field work-type-field">
             <legend>Jenis pekerjaan <b>*</b></legend>
             <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="typeSearch" type="search" placeholder="Cari jenis pekerjaan…" autocomplete="off" aria-label="Cari jenis pekerjaan"></label>
-            <div class="type-list" id="typeList" role="radiogroup" aria-label="Jenis pekerjaan"></div>
+            <div class="type-list" id="typeList" role="group" aria-label="Pilih satu atau beberapa jenis pekerjaan"></div>
             <p class="type-count" id="typeCount"></p>
           </fieldset>
-          <label class="field"><span>Volume pekerjaan</span><div class="quantity-control"><input name="volume" type="number" min="0" step="any" placeholder="Contoh: 2,5" inputmode="decimal"><select name="volumeUnit" aria-label="Satuan volume pekerjaan"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="kms">kms</option><option value="buah">buah</option></select></div></label>
+
+          <label class="field"><span>Volume pekerjaan</span><div class="quantity-control"><input name="volume" type="number" min="0" step="any" placeholder="Contoh: 2,5" inputmode="decimal"><select name="volumeUnit" aria-label="Satuan volume"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="kms">kms</option><option value="buah">buah</option></select></div></label>
           <label class="field"><span>Jumlah material</span><div class="quantity-control"><input name="materialCount" type="number" min="0" step="1" placeholder="Contoh: 3" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
           <label class="field full-width"><span>Status pekerjaan</span><select name="status"><option>Dalam proses</option><option>Selesai</option><option>Menunggu material</option></select></label>
           <label class="field full-width"><span>Uraian pekerjaan / material</span><textarea name="description" rows="3" placeholder="Jelaskan kondisi, tindakan, hasil pekerjaan, atau rincian material…" maxlength="1000"></textarea></label>
@@ -86,6 +81,7 @@
     <footer>Data disimpan secara lokal pada browser perangkat ini.</footer>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     document.querySelector("#exportExcel").addEventListener("click", () => {
       if (!window.XLSX) {
@@ -109,7 +105,7 @@
         "Petugas pelapor": report.reporter || "",
         "Lokasi / alamat": report.location || "",
         "Gardu / penyulang": report.asset || "",
-        "Jenis pekerjaan": report.type || "",
+        "Jenis pekerjaan": Array.isArray(report.types) ? report.types.join("; ") : (report.type || ""),
         "Volume": report.volume || "",
         "Satuan volume": report.volumeUnit || "unit",
         "Jumlah material": report.materialCount || "",
