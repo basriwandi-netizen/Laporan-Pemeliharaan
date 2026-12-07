@@ -60,20 +60,15 @@ function escapeHTML(value) {
 }
 
 function getReportTypes(report) {
-  if (Array.isArray(report.types)) return report.types;
-  return report.type ? [String(report.type)] : [];
+  return Array.isArray(report.types) ? report.types : (report.type ? [String(report.type)] : []);
 }
 
 function getReportVolumes(report) {
-  if (Array.isArray(report.volumes)) return report.volumes;
-  return report.volume ? [{ value: report.volume, unit: report.volumeUnit || "unit" }] : [];
+  return Array.isArray(report.volumes) ? report.volumes : (report.volume ? [{ value: report.volume, unit: report.volumeUnit || "unit" }] : []);
 }
 
 function getReportMaterials(report) {
-  if (Array.isArray(report.materials)) return report.materials;
-  return report.materialCount !== "" && report.materialCount != null && report.materialCount !== 0
-    ? [report.materialCount]
-    : [];
+  return Array.isArray(report.materials) ? report.materials : (report.materialCount !== "" && report.materialCount != null && report.materialCount !== 0 ? [report.materialCount] : []);
 }
 
 function renderTypes(query = "") {
@@ -83,8 +78,7 @@ function renderTypes(query = "") {
     ? matching.map((type, index) => `
       <label class="type-option${selectedTypes.has(type) ? " selected" : ""}">
         <input type="checkbox" name="workType" value="${escapeHTML(type)}" id="workType-${index}"${selectedTypes.has(type) ? " checked" : ""}>
-        <span class="checkbox-mark" aria-hidden="true"></span>
-        <span>${escapeHTML(type)}</span>
+        <span class="checkbox-mark" aria-hidden="true"></span><span>${escapeHTML(type)}</span>
       </label>`).join("")
     : '<p class="no-types">Jenis pekerjaan tidak ditemukan.</p>';
   typeList.setAttribute("role", "group");
@@ -108,17 +102,15 @@ function formatDateParts(value) {
 function renderReports(query = "") {
   const term = query.trim().toLowerCase();
   const filtered = reports.filter((report) => {
-    const searchable = [
-      ...getReportTypes(report), report.location, report.asset, report.reporter, report.description,
-      ...getReportVolumes(report).flatMap((volume) => [volume.value, volume.unit]),
-      ...getReportMaterials(report)
-    ];
+    const searchable = [...getReportTypes(report), report.location, report.asset, report.reporter, report.description,
+      ...getReportVolumes(report).flatMap((volume) => [volume.value, volume.unit]), ...getReportMaterials(report)];
     return searchable.some((value) => String(value || "").toLowerCase().includes(term));
   });
 
   reportList.innerHTML = filtered.map((report) => {
     const date = formatDateParts(report.workDate);
-    const typeLabel = getReportTypes(report).join(", ");
+    const types = getReportTypes(report);
+    const typeLabel = types.join(", ");
     const quantityItems = [
       ...getReportVolumes(report).map((item, index) => ({ label: `Volume ${index + 1}`, value: `${item.value} ${item.unit || "unit"}` })),
       ...getReportMaterials(report).map((value, index) => ({ label: `Material ${index + 1}`, value: `${value} item` }))
@@ -181,29 +173,19 @@ form.addEventListener("submit", (event) => {
   }
 
   const data = new FormData(form);
-  const volumes = Array.from({ length: 8 }, (_, index) => ({
-    value: data.get(`volume${index + 1}`),
-    unit: data.get(`volumeUnit${index + 1}`)
-  })).filter((item) => item.value !== "");
-  const materials = Array.from({ length: 8 }, (_, index) => data.get(`material${index + 1}`))
-    .filter((value) => value !== "");
+  const volumes = Array.from({ length: 8 }, (_, index) => ({ value: data.get(`volume${index + 1}`), unit: data.get(`volumeUnit${index + 1}`) }))
+    .filter((item) => item.value !== "");
+  const materials = Array.from({ length: 8 }, (_, index) => data.get(`material${index + 1}`)).filter((value) => value !== "");
   const report = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    workDate: data.get("workDate"),
-    reporter: data.get("reporter").trim(),
-    location: data.get("location").trim(),
-    asset: data.get("asset").trim(),
-    type: [...selectedTypes].join(", "),
-    types: [...selectedTypes],
-    volumes,
-    materials,
+    workDate: data.get("workDate"), reporter: data.get("reporter").trim(), location: data.get("location").trim(),
+    asset: data.get("asset").trim(), type: [...selectedTypes].join(", "), types: [...selectedTypes], volumes, materials,
     description: data.get("description").trim()
   };
 
   reports.unshift(report);
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
-  } catch {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reports)); }
+  catch {
     reports.shift();
     showToast("Penyimpanan browser penuh. Hapus data lama lalu coba lagi.");
     return;
@@ -232,3 +214,45 @@ document.querySelector("#todayLabel").textContent = new Intl.DateTimeFormat("id-
 document.querySelector("#workDate").value = new Date().toLocaleDateString("en-CA");
 renderTypes();
 renderReports();
+
+// Export each selected job as its own Excel row so multiple jobs appear vertically.
+document.addEventListener("click", (event) => {
+  const exportButton = event.target.closest("#exportExcel");
+  if (!exportButton) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  if (!window.XLSX) {
+    showToast("Fitur Excel tidak dapat dimuat. Periksa koneksi internet lalu coba lagi.");
+    return;
+  }
+  if (!reports.length) {
+    showToast("Belum ada laporan untuk diekspor.");
+    return;
+  }
+
+  const rows = reports.flatMap((report) => {
+    const types = getReportTypes(report);
+    const volumes = getReportVolumes(report);
+    const materials = getReportMaterials(report);
+    const rowCount = Math.max(types.length, volumes.length, materials.length, 1);
+    return Array.from({ length: rowCount }, (_, index) => ({
+      "Tanggal pekerjaan": report.workDate || "",
+      "Petugas pelapor": report.reporter || "",
+      "Lokasi / alamat": report.location || "",
+      "Gardu / penyulang": report.asset || "",
+      "Jenis pekerjaan": types[index] || "",
+      "Volume pekerjaan": volumes[index]?.value || "",
+      "Satuan volume": volumes[index]?.unit || "",
+      "Jumlah material": materials[index] ?? "",
+      "Uraian pekerjaan / material": report.description || ""
+    }));
+  });
+
+  const worksheet = XLSX.utils.json_to_sheet(rows);
+  worksheet["!cols"] = [{ wch: 18 }, { wch: 24 }, { wch: 32 }, { wch: 24 }, { wch: 48 }, { wch: 18 }, { wch: 16 }, { wch: 18 }, { wch: 50 }];
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Laporan Pemeliharaan");
+  XLSX.writeFile(workbook, `laporan-pemeliharaan-${new Date().toLocaleDateString("en-CA")}.xlsx`);
+  showToast("File Excel berhasil diunduh.");
+}, true);
