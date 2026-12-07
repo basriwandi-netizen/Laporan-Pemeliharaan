@@ -50,8 +50,10 @@
             <div class="type-list" id="typeList" role="radiogroup" aria-label="Jenis pekerjaan"></div>
             <p class="type-count" id="typeCount"></p>
           </fieldset>
+          <label class="field"><span>Volume pekerjaan</span><div class="quantity-control"><input name="volume" type="number" min="0" step="any" placeholder="Contoh: 2,5" inputmode="decimal"><select name="volumeUnit" aria-label="Satuan volume pekerjaan"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option></select></div></label>
+          <label class="field"><span>Jumlah material</span><div class="quantity-control"><input name="materialCount" type="number" min="0" step="1" placeholder="Contoh: 3" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
           <label class="field"><span>Status pekerjaan</span><select name="status"><option>Dalam proses</option><option>Selesai</option><option>Menunggu material</option></select></label>
-          <label class="field full-width"><span>Uraian pekerjaan</span><textarea name="description" rows="3" placeholder="Jelaskan kondisi, tindakan, dan hasil pekerjaan…" maxlength="1000"></textarea></label>
+          <label class="field full-width"><span>Uraian pekerjaan / material</span><textarea name="description" rows="3" placeholder="Jelaskan kondisi, tindakan, hasil pekerjaan, atau rincian material…" maxlength="1000"></textarea></label>
         </div>
         <div class="form-footer"><p><b>*</b> Wajib diisi</p><button class="primary-button" type="submit"><span>＋</span> Simpan laporan</button></div>
       </form>
