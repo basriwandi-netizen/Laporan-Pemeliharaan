@@ -1,56 +1,22 @@
 /* Multi-select work type controls */
-.work-type-field .type-option {
-  cursor: pointer;
-  user-select: none;
-}
-
-.work-type-field .type-option input[type="checkbox"] {
-  position: absolute !important;
-  opacity: 0 !important;
-  width: 1px !important;
-  height: 1px !important;
-  margin: 0 !important;
-  clip: rect(0, 0, 0, 0) !important;
-  clip-path: inset(50%) !important;
-}
-
-.work-type-field .checkbox-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
+.type-option input {
+  position: static;
+  opacity: 1;
+  width: 18px;
+  height: 18px;
+  margin: 0;
   flex: none;
-  border: 2px solid #a5b3c1;
-  border-radius: 5px;
-  background: #fff;
+  accent-color: var(--ink);
+  cursor: pointer;
 }
 
-.work-type-field .type-option input[type="checkbox"]:checked + .checkbox-mark {
-  border-color: var(--ink);
-  background: var(--ink);
-}
-
-.work-type-field .type-option input[type="checkbox"]:checked + .checkbox-mark::after {
-  content: "";
-  width: 9px;
-  height: 5px;
-  border: solid #fff;
-  border-width: 0 0 2px 2px;
-  transform: translateY(-1px) rotate(-45deg);
-}
-
-.work-type-field .type-option input[type="checkbox"]:focus-visible + .checkbox-mark {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
-}
-
-.work-type-field .type-option.selected,
-.work-type-field .type-option:has(input[type="checkbox"]:checked) {
+.radio-dot { display: none; }
+.type-option input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.type-option.selected, .type-option:has(input:checked) {
   background: var(--amber-tint);
   color: var(--ink);
   box-shadow: inset 4px 0 0 var(--amber);
 }
-
 .type-count { min-height: 18px; }
 .quantity-field { border: 0; padding: 0; margin: 0; }
 .quantity-field legend { padding: 0; margin-bottom: 6px; }
@@ -61,6 +27,12 @@
 .quantity-entry .quantity-control select { width: 76px; padding: 0 5px; font-size: 12px; }
 .quantity-entry .quantity-suffix { width: 58px; font-size: 12px; }
 
+/* Keep Volume and Material panels next to each other on wider screens. */
 @media (min-width: 700px) {
-  .quantity-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .form-grid > .quantity-field { grid-column: auto; }
+  .quantity-field .quantity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 699px) {
+  .form-grid > .quantity-field { grid-column: 1 / -1; }
 }
