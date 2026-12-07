@@ -1,35 +1,66 @@
 /* Multi-select work type controls */
-.work-type-field .type-option input[type="checkbox"] {
-  position: static !important;
-  display: inline-block !important;
-  appearance: checkbox !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  width: 18px !important;
-  min-width: 18px;
-  height: 18px !important;
-  margin: 0 2px 0 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  accent-color: var(--ink);
+.work-type-field .type-option {
   cursor: pointer;
+  user-select: none;
+}
+
+.work-type-field .type-option input[type="checkbox"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+}
+
+.work-type-field .checkbox-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
   flex: none;
+  border: 2px solid #a5b3c1;
+  border-radius: 5px;
+  background: #fff;
 }
 
-.work-type-field .type-option input[type="checkbox"]:checked {
-  accent-color: var(--ink);
+.work-type-field .type-option input[type="checkbox"]:checked + .checkbox-mark {
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
-.work-type-field .type-option input[type="checkbox"]:focus-visible {
-  outline: 3px solid var(--blue) !important;
+.work-type-field .type-option input[type="checkbox"]:checked + .checkbox-mark::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: solid #fff;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.work-type-field .type-option input[type="checkbox"]:focus-visible + .checkbox-mark {
+  outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
 
-.radio-dot { display: none; }
-.type-option.selected, .type-option:has(input[type="checkbox"]:checked) {
+.work-type-field .type-option.selected,
+.work-type-field .type-option:has(input[type="checkbox"]:checked) {
   background: var(--amber-tint);
   color: var(--ink);
   box-shadow: inset 4px 0 0 var(--amber);
 }
+
 .type-count { min-height: 18px; }
+.quantity-field { border: 0; padding: 0; margin: 0; }
+.quantity-field legend { padding: 0; margin-bottom: 6px; }
+.quantity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.quantity-entry { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 12px; font-weight: 500; color: var(--steel); }
+.quantity-entry .quantity-control { min-width: 0; }
+.quantity-entry .quantity-control input { width: 100%; min-width: 0; }
+.quantity-entry .quantity-control select { width: 76px; padding: 0 5px; font-size: 12px; }
+.quantity-entry .quantity-suffix { width: 58px; font-size: 12px; }
+
+@media (min-width: 700px) {
+  .quantity-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261207">
-  <link rel="stylesheet" href="multi-select.css?v=20261207">
+  <link rel="stylesheet" href="styles.css?v=2026120703">
+  <link rel="stylesheet" href="multi-select.css?v=2026120703">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="app.js?v=20261207" defer></script>
+  <script src="app.js?v=2026120703" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -38,8 +38,8 @@
       </section>
       <section class="stats" aria-label="Ringkasan laporan">
         <article class="stat-card stat-total"><span class="stat-label">Total laporan</span><strong id="totalCount">0</strong></article>
-        <article class="stat-card stat-progress"><span class="stat-label">Dalam proses</span><strong id="progressCount">0</strong></article>
-        <article class="stat-card stat-done"><span class="stat-label">Selesai</span><strong id="doneCount">0</strong></article>
+        <article class="stat-card stat-progress"><span class="stat-label">Jenis pekerjaan</span><strong id="progressCount">0</strong></article>
+        <article class="stat-card stat-done"><span class="stat-label">Kolom material terisi</span><strong id="doneCount">0</strong></article>
       </section>
     </div>
   </header>
@@ -61,9 +61,34 @@
             <p class="type-count" id="typeCount"></p>
           </fieldset>
 
-          <label class="field"><span>Volume pekerjaan</span><div class="quantity-control"><input name="volume" type="number" min="0" step="any" placeholder="Contoh: 2,5" inputmode="decimal"><select name="volumeUnit" aria-label="Satuan volume"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="kms">kms</option><option value="buah">buah</option></select></div></label>
-          <label class="field"><span>Jumlah material</span><div class="quantity-control"><input name="materialCount" type="number" min="0" step="1" placeholder="Contoh: 3" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
-          <label class="field full-width"><span>Status pekerjaan</span><select name="status"><option>Dalam proses</option><option>Selesai</option><option>Menunggu material</option></select></label>
+          <fieldset class="field quantity-field full-width">
+            <legend>Volume pekerjaan</legend>
+            <div class="quantity-grid">
+              <label class="quantity-entry"><span>Kolom 1</span><div class="quantity-control"><input name="volume1" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit1" aria-label="Satuan volume 1"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Kolom 2</span><div class="quantity-control"><input name="volume2" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit2" aria-label="Satuan volume 2"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Kolom 3</span><div class="quantity-control"><input name="volume3" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit3" aria-label="Satuan volume 3"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Kolom 4</span><div class="quantity-control"><input name="volume4" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit4" aria-label="Satuan volume 4"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Kolom 5</span><div class="quantity-control"><input name="volume5" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit5" aria-label="Satuan volume 5"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Kolom 6</span><div class="quantity-control"><input name="volume6" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit6" aria-label="Satuan volume 6"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Kolom 7</span><div class="quantity-control"><input name="volume7" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit7" aria-label="Satuan volume 7"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+              <label class="quantity-entry"><span>Kolom 8</span><div class="quantity-control"><input name="volume8" type="number" min="0" step="any" placeholder="Jumlah" inputmode="decimal"><select name="volumeUnit8" aria-label="Satuan volume 8"><option value="unit">unit</option><option value="meter">meter</option><option value="titik">titik</option><option value="set">set</option><option value="batang">batang</option><option value="km">km</option><option value="buah">buah</option></select></div></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field quantity-field full-width">
+            <legend>Jumlah material</legend>
+            <div class="quantity-grid material-grid">
+              <label class="quantity-entry"><span>Kolom 1</span><div class="quantity-control"><input name="material1" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+              <label class="quantity-entry"><span>Kolom 2</span><div class="quantity-control"><input name="material2" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+              <label class="quantity-entry"><span>Kolom 3</span><div class="quantity-control"><input name="material3" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+              <label class="quantity-entry"><span>Kolom 4</span><div class="quantity-control"><input name="material4" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+              <label class="quantity-entry"><span>Kolom 5</span><div class="quantity-control"><input name="material5" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+              <label class="quantity-entry"><span>Kolom 6</span><div class="quantity-control"><input name="material6" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+              <label class="quantity-entry"><span>Kolom 7</span><div class="quantity-control"><input name="material7" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+              <label class="quantity-entry"><span>Kolom 8</span><div class="quantity-control"><input name="material8" type="number" min="0" step="1" placeholder="Jumlah" inputmode="numeric"><span class="quantity-suffix">item</span></div></label>
+            </div>
+          </fieldset>
+
           <label class="field full-width"><span>Uraian pekerjaan / material</span><textarea name="description" rows="3" placeholder="Jelaskan kondisi, tindakan, hasil pekerjaan, atau rincian material…" maxlength="1000"></textarea></label>
         </div>
         <div class="form-footer"><p><b>*</b> Wajib diisi</p><button class="primary-button" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Simpan laporan</button></div>
@@ -100,20 +125,30 @@
         showToast("Belum ada laporan untuk diekspor.");
         return;
       }
-      const rows = reports.map((report) => ({
-        "Tanggal pekerjaan": report.workDate || "",
-        "Petugas pelapor": report.reporter || "",
-        "Lokasi / alamat": report.location || "",
-        "Gardu / penyulang": report.asset || "",
-        "Jenis pekerjaan": Array.isArray(report.types) ? report.types.join("; ") : (report.type || ""),
-        "Volume": report.volume || "",
-        "Satuan volume": report.volumeUnit || "unit",
-        "Jumlah material": report.materialCount || "",
-        "Status pekerjaan": report.status || "",
-        "Uraian pekerjaan / material": report.description || ""
-      }));
+      const rows = reports.map((report) => {
+        const volumes = Array.isArray(report.volumes)
+          ? report.volumes
+          : (report.volume ? [{ value: report.volume, unit: report.volumeUnit || "unit" }] : []);
+        const materials = Array.isArray(report.materials)
+          ? report.materials
+          : (report.materialCount ? [report.materialCount] : []);
+        const types = Array.isArray(report.types) ? report.types : (report.type ? [report.type] : []);
+        const row = {
+          "Tanggal pekerjaan": report.workDate || "",
+          "Petugas pelapor": report.reporter || "",
+          "Lokasi / alamat": report.location || "",
+          "Gardu / penyulang": report.asset || "",
+          "Jenis pekerjaan": types.join("; ")
+        };
+        for (let index = 0; index < 8; index += 1) {
+          row[`Volume ${index + 1}`] = volumes[index] ? volumes[index].value : "";
+          row[`Satuan volume ${index + 1}`] = volumes[index] ? (volumes[index].unit || "unit") : "";
+          row[`Material ${index + 1}`] = materials[index] ?? "";
+        }
+        row["Uraian pekerjaan / material"] = report.description || "";
+        return row;
+      });
       const worksheet = XLSX.utils.json_to_sheet(rows);
-      worksheet["!cols"] = [{ wch: 18 }, { wch: 24 }, { wch: 32 }, { wch: 24 }, { wch: 48 }, { wch: 12 }, { wch: 16 }, { wch: 16 }, { wch: 22 }, { wch: 50 }];
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, "Laporan Pemeliharaan");
       const date = new Date().toLocaleDateString("en-CA");
