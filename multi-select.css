@@ -1,0 +1,20 @@
+/* Multi-select work type controls */
+.type-option input {
+  position: static;
+  opacity: 1;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.radio-dot { display: none; }
+.type-option input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.type-option.selected, .type-option:has(input:checked) {
+  background: var(--amber-tint);
+  color: var(--ink);
+  box-shadow: inset 4px 0 0 var(--amber);
+}
+.type-count { min-height: 18px; }
