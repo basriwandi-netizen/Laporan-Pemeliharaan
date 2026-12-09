@@ -27,6 +27,29 @@
 .quantity-entry .quantity-control select { width: 76px; padding: 0 5px; font-size: 12px; }
 .quantity-entry .quantity-suffix { width: 58px; font-size: 12px; }
 
+/* Keep selected job types grouped at the top so users can review them quickly. */
+.type-list {
+  display: flex;
+  flex-direction: column;
+}
+.type-option.selected,
+.type-option:has(input:checked) {
+  order: -1;
+}
+.type-option.selected::after,
+.type-option:has(input:checked)::after {
+  content: "Dipilih";
+  flex: none;
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f5b700;
+  color: #0e2238;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
 /* Keep Volume and Material panels next to each other on wider screens. */
 @media (min-width: 700px) {
   .form-grid > .quantity-field { grid-column: auto; }
