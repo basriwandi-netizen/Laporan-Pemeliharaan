@@ -27,27 +27,55 @@
 .quantity-entry .quantity-control select { width: 76px; padding: 0 5px; font-size: 12px; }
 .quantity-entry .quantity-suffix { width: 58px; font-size: 12px; }
 
-/* Keep selected job types grouped at the top so users can review them quickly. */
+/* Display selected work types as a clear box-style grid. */
 .type-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 264px;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid #c5d0db;
+  border-radius: 6px;
+  background: #fff;
 }
+.type-option {
+  min-height: 64px;
+  align-items: flex-start;
+  border: 1px solid #d8e0e8;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: none;
+}
+.type-option:last-child { border-bottom: 1px solid #d8e0e8; }
 .type-option.selected,
 .type-option:has(input:checked) {
   order: -1;
+  border: 2px solid var(--amber);
+  background: var(--amber-tint);
+  box-shadow: 0 3px 8px rgba(245, 183, 0, 0.18);
 }
 .type-option.selected::after,
 .type-option:has(input:checked)::after {
-  content: "Dipilih";
-  flex: none;
-  margin-left: auto;
+  content: "✓ Dipilih";
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
   padding: 2px 7px;
-  border-radius: 999px;
-  background: #f5b700;
-  color: #0e2238;
+  border-radius: 4px;
+  background: var(--amber);
+  color: var(--ink);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: .02em;
+}
+.type-option.selected > span:last-child,
+.type-option:has(input:checked) > span:last-child {
+  padding-right: 2px;
+  padding-bottom: 20px;
+}
+
+@media (max-width: 699px) {
+  .type-list { grid-template-columns: 1fr; }
 }
 
 /* Keep Volume and Material panels next to each other on wider screens. */
